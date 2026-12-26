@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>كلية التكنولوجيا والتنمية</title>
+  <style>
+    :root {
+      --bg-top: #132038;
+      --bg-bottom: #0b0f17;
+      --surface: #000000;
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f3f6fb;
+      --muted: #9aa7bd;
+      --btn-bg: rgba(59, 130, 246, 0.16);
+      --btn-border: rgba(59, 130, 246, 0.45);
+      --btn-text: #dbeafe;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-bottom);
+      min-height: 100%;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg-bottom);
+      background-image: linear-gradient(180deg, var(--bg-top) 0%, #0d1422 45%, var(--bg-bottom) 100%);
+      background-repeat: no-repeat;
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 24px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .college-title {
+      font-size: clamp(1.3rem, 4vw, 2.1rem);
+      font-weight: 800;
+      line-height: 1.35;
+      text-align: center;
+      color: var(--text);
+      padding: 0 12px;
+    }
+
+    .player-shell {
+      width: 100%;
+      direction: ltr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    .player-frame {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-bottom: 56.25%;
+      background: #000;
+      direction: ltr;
+    }
+
+    .player-frame iframe,
+    .player-frame video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #000;
+    }
+
+    .msg {
+      position: absolute;
+      inset: 0;
+      direction: rtl;
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-align: center;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px;
+      text-align: center;
+    }
+
+    .fullscreen-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      color: var(--btn-text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+    }
+
+    .fullscreen-link:active,
+    .fullscreen-link:hover {
+      background: rgba(59, 130, 246, 0.28);
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Mobile: edge-to-edge player so nothing clips corners or controls */
+    @media (max-width: 640px) {
+      .page {
+        padding: 16px 0 calc(24px + env(safe-area-inset-bottom, 0px));
+        gap: 14px;
+      }
+
+      .player-shell {
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    @media (max-width: 640px) and (orientation: portrait) {
+      .player-frame {
+        min-height: 240px;
+      }
+    }
+
+    /* Mobile landscape: fit title and video cleanly inside screen */
+    @media (max-height: 500px) and (orientation: landscape) {
+      .page {
+        padding: 8px 0;
+        gap: 8px;
+        max-width: 100%;
+      }
+
+      .college-title {
+        font-size: 1.05rem;
+      }
+
+      .player-shell {
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+      }
+
+      .player-frame {
+        height: calc(100vh - 88px);
+        height: calc(100dvh - 88px);
+        min-height: 200px;
+        padding-bottom: 0;
+      }
+
+      .hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1 class="college-title">كلية التكنولوجيا والتنمية</h1>
+
+    <section class="player-shell" aria-label="مشغل الفيديو">
+      <div id="frame" class="player-frame"></div>
+    </section>
+
+    <div id="actions" class="actions hidden">
+      <a id="openDirect" class="fullscreen-link" href="#" target="_blank" rel="noopener noreferrer">
+        فتح الفيديو بملء الشاشة
+      </a>
+      <p class="hint">لأفضل مشاهدة: لفّ الموبايل بالعرض أو اضغط الزر أعلاه</p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var frame = document.getElementById("frame");
+      var actions = document.getElementById("actions");
+      var openDirect = document.getElementById("openDirect");
+      var params = new URLSearchParams(window.location.search);
+
+      // الفيديو الافتراضي (يفتح تلقائياً عند زيارة الصفحة)
+      var DEFAULT_VIDEO = "https://drive.google.com/file/d/1mdiE6amf3sdD9P8lTNFE3krAtvxlGkr-/preview";
+      var raw = (params.get("url") || params.get("src") || params.get("v") || DEFAULT_VIDEO).trim();
+
+      function showMsg(text) {
+        frame.textContent = "";
+        var div = document.createElement("div");
+        div.className = "msg";
+        div.textContent = text;
+        frame.appendChild(div);
+      }
+
+      function enableDirectButton(targetUrl) {
+        openDirect.href = targetUrl;
+        actions.classList.remove("hidden");
+      }
+
+      var parsed;
+      try {
+        parsed = new URL(raw, window.location.href);
+      } catch (e) {
+        showMsg("الرابط غير صالح.");
+        return;
+      }
+
+      if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+        showMsg("يُسمح فقط بروابط http أو https.");
+        return;
+      }
+
+      var href = parsed.href;
+      var host = parsed.hostname.toLowerCase();
+
+      // تحويل روابط Vimeo و Google Drive تلقائياً للتضمين
+      var embedUrl = "";
+      if (host.indexOf("vimeo.com") !== -1 && host.indexOf("player.vimeo.com") === -1) {
+        var parts = parsed.pathname.split("/").filter(Boolean);
+        var id = parts[parts.length - 1];
+        if (id && /^\d+$/.test(id)) {
+          embedUrl = "https://player.vimeo.com/video/" + id;
+        }
+      } else if (host.indexOf("player.vimeo.com") !== -1) {
+        embedUrl = href;
+      } else if (host.indexOf("drive.google.com") !== -1) {
+        var match = href.match(/\/d\/([a-zA-Z0-9_-]+)/);
+        if (match && match[1]) {
+          embedUrl = "https://drive.google.com/file/d/" + match[1] + "/preview";
+        }
+      }
+
+      var isDirectVideo = /\.(mp4|webm|m3u8)(\?.*)?$/i.test(parsed.pathname);
+
+      if (isDirectVideo && !embedUrl) {
+        var video = document.createElement("video");
+        video.src = href;
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+        video.addEventListener("error", function () {
+          showMsg("تعذر تشغيل الفيديو المباشر. تأكد أن الرابط عام ويدعم البث.");
+        });
+        frame.appendChild(video);
+        enableDirectButton(href);
+        return;
+      }
+
+      var finalUrl = embedUrl || href;
+      var iframe = document.createElement("iframe");
+      iframe.src = finalUrl;
+      iframe.setAttribute("dir", "ltr");
+      iframe.setAttribute("frameborder", "0");
+      iframe.setAttribute("scrolling", "no");
+      iframe.setAttribute("allowfullscreen", "true");
+      iframe.setAttribute("webkitallowfullscreen", "true");
+      iframe.setAttribute("mozallowfullscreen", "true");
+      iframe.setAttribute("loading", "eager");
+      iframe.setAttribute("title", "فيديو كلية التكنولوجيا والتنمية");
+      iframe.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
+      frame.appendChild(iframe);
+
+      enableDirectButton(finalUrl);
+    })();
+  </script>
+</body>
+</html>
